@@ -12,6 +12,15 @@ dist
 dist-ssr
 *.local
 
+# Build / agent & test artifacts
+build_log.jsonl
+test-results/
+playwright-report/
+playwright/.cache/
+.env
+.env.*
+!.env.example
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
