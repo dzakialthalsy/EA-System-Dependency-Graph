@@ -1,0 +1,149 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,300;400;500;600&display=swap');
+
+@import "tailwindcss";
+
+/* ── Theme tokens ─────────────────────────────────────────────────────── */
+@theme {
+  --color-bg-base:      #0D1117;
+  --color-bg-surface:   #161B22;
+  --color-bg-elevated:  #1C2128;
+  --color-border:       #30363D;
+  --color-border-muted: #21262D;
+
+  --color-accent:       #F0A500;
+  --color-accent-dim:   #D29000;
+
+  --color-healthy:    #3FB950;
+  --color-outdated:   #D29922;
+  --color-vulnerable: #F85149;
+  --color-info:       #58A6FF;
+
+  --color-text-primary:   #E6EDF3;
+  --color-text-secondary: #8B949E;
+  --color-text-muted:     #484F58;
+
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-sans: 'DM Sans', sans-serif;
+}
+
+/* ── Reset ────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  background: #0D1117;
+  color: #E6EDF3;
+  font-family: 'DM Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── React Flow overrides ─────────────────────────────────────────────── */
+.react-flow {
+  background: #0D1117 !important;
+}
+
+/* Remove default node styles — we style everything in PackageNode */
+.react-flow__node {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  font-size: unset !important;
+  color: unset !important;
+  width: unset !important;
+}
+
+.react-flow__node.selected > div,
+.react-flow__node:focus > div {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.react-flow__node-packageNode {
+  border: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+/* Handles */
+.react-flow__handle {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Controls */
+.react-flow__controls {
+  background: #161B22 !important;
+  border: 1px solid #30363D !important;
+  border-radius: 7px !important;
+  overflow: hidden !important;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.5) !important;
+}
+.react-flow__controls-button {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid #21262D !important;
+  color: #8B949E !important;
+  fill: #8B949E !important;
+  width: 28px !important;
+  height: 28px !important;
+  padding: 6px !important;
+  transition: background 0.18s, fill 0.18s !important;
+}
+.react-flow__controls-button:last-child {
+  border-bottom: none !important;
+}
+.react-flow__controls-button:hover {
+  background: #1C2128 !important;
+  fill: #E6EDF3 !important;
+}
+.react-flow__controls-button svg {
+  fill: inherit !important;
+  max-width: 12px !important;
+  max-height: 12px !important;
+}
+
+/* MiniMap */
+.react-flow__minimap {
+  background: #161B22 !important;
+  border: 1px solid #30363D !important;
+  border-radius: 7px !important;
+  overflow: hidden !important;
+}
+.react-flow__minimap-svg {
+  display: block;
+}
+
+/* Attribution */
+.react-flow__attribution {
+  background: transparent !important;
+  padding: 2px 6px !important;
+}
+.react-flow__attribution a {
+  color: #30363D !important;
+  font-size: 9px !important;
+  font-family: 'JetBrains Mono', monospace !important;
+}
+
+/* Edge selection outline */
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: #F0A500 !important;
+}
+
+/* Selection box */
+.react-flow__selection {
+  background: rgba(240,165,0,0.05) !important;
+  border: 1px solid rgba(240,165,0,0.3) !important;
+  border-radius: 4px !important;
+}
+
+/* Scrollbar (panel body) */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #0D1117; }
+::-webkit-scrollbar-thumb { background: #30363D; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #484F58; }
